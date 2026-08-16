@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrankBank — Fictional Demo</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#eef2f7}
+*{box-sizing:border-box}body{margin:0}.banner{position:sticky;top:0;z-index:5;text-align:center;background:#ffd400;color:#111;padding:12px;font-weight:900}
+header{background:#172033;color:#fff;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900}.logo b{color:#64b5ff}.tag{font-size:12px;background:#334155;padding:8px 12px;border-radius:999px}
+main{max-width:1050px;margin:28px auto;padding:0 18px}.hero{background:linear-gradient(135deg,#1769e0,#4f46e5);color:white;border-radius:24px;padding:30px;box-shadow:0 16px 35px #0002}
+.label{opacity:.8}.balance{font-size:46px;font-weight:900;margin:8px 0 24px}.buttons{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer}.light{background:white;color:#1769e0}.ghost{background:#ffffff22;color:white;border:1px solid #ffffff66}
+.columns{display:grid;grid-template-columns:1.5fr .8fr;gap:20px;margin-top:20px}.card{background:white;border-radius:20px;padding:22px;box-shadow:0 8px 24px #0000000c}
+h2{margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid #e6eaf0}.row:last-child{border:0}
+.name{font-weight:800}.date{font-size:12px;color:#697386;margin-top:4px}.plus{color:#059669;font-weight:900}.minus{color:#dc2626;font-weight:900}
+.alert{margin-top:18px;border:2px dashed #f59e0b;background:#fff8e6;padding:16px;border-radius:15px}
+input{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:10px;margin:7px 0 10px;font-size:15px}
+.status{padding:10px;border-radius:10px;background:#f1f5f9;margin:10px 0;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px;z-index:20}.modalbox{background:white;max-width:430px;width:100%;padding:25px;border-radius:20px}
+footer{text-align:center;color:#697386;font-size:12px;padding:28px}#toast{display:none;position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#172033;color:white;padding:13px 18px;border-radius:12px;z-index:30}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.balance{font-size:36px}header{padding:18px}}
+</style>
+</head>
+<body>
+<div class="banner">⚠ FICTIONAL PRANK DEMO — NOT A REAL BANK ACCOUNT</div>
+<header><div class="logo">Prank<b>Bank</b></div><div class="tag">DEMO ONLY</div></header>
+
+<main>
+<section class="hero">
+<div class="label">Fictional available balance</div>
+<div class="balance" id="balance">$0.00</div>
+<div class="buttons">
+<button class="light" onclick="addFakeMoney()">＋ Add fake money</button>
+<button class="ghost" onclick="activate()">Activate demo account</button>
+<button class="ghost" onclick="sendMoney()">Send</button>
+</div>
+<div class="status" id="status">Status: Not activated — sending is disabled</div>
+</section>
+
+<div class="columns">
+<section class="card">
+<h2>Recent fictional activity</h2>
+<div id="transactions"><p style="color:#697386">No fictional deposits yet.</p></div>
+</section>
+
+<aside class="card">
+<h2>Demo account activation</h2>
+<p>This demo can add pretend money, but transfers remain disabled until the fictional account is activated.</p>
+<button onclick="activate()">Request activation</button>
+<div class="alert"><strong>Safe demo behavior</strong><br>No passwords, banking credentials, card numbers, or real money are collected. Activation is simulated locally in this browser.</div>
+</aside>
+</div>
+</main>
+
+<footer>PrankBank © 2026 · Fictional entertainment demo · No real banking services</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<h2>Activate fictional account</h2>
+<p>Enter an email address only if you want to display it in this local demo. No email will actually be sent or stored.</p>
+<input id="email" type="email" placeholder="you@example.com">
+<button class="light" onclick="completeActivation()">Simulate activation</button>
+<button onclick="closeModal()">Cancel</button>
+</div>
+</div>
+<div id="toast"></div>
+
+<script>
+let balance=0, activated=false;
+function money(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function addFakeMoney(){
+  const amount=1000;
+  balance+=amount;
+  document.getElementById('balance').textContent='$'+money(balance);
+  const list=document.getElementById('transactions');
+  if(list.innerHTML.includes('No fictional')) list.innerHTML='';
+  list.insertAdjacentHTML('afterbegin',
+    '<div class="row"><div><div class="name">💰 Fictional deposit</div><div class="date">Just now · Demo only</div></div><div class="plus">+$'+money(amount)+'</div></div>');
+  toast('Added $1,000 of fictional money.');
+}
+function activate(){document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function completeActivation(){
+  const email=document.getElementById('email').value.trim();
+  if(!email || !email.includes('@')){toast('Please enter a valid demo email.');return}
+  activated=true; closeModal();
+  document.getElementById('status').textContent='Status: ACTIVATED — demo transfers are still simulated only';
+  document.getElementById('status').style.background='#dcfce7';
+  toast('Fictional account activated locally.');
+}
+function sendMoney(){
+  if(!activated){toast('Sending is locked until the demo account is activated.');return}
+  toast('Sending is disabled: this is a fictional demo with no real transfers.');
+}
+function toast(text){const x=document.getElementById('toast');x.textContent=text;x.style.display='block';clearTimeout(window.t);window.t=setTimeout(()=>x.style.display='none',2500)}
+</script>
+</body>
+</html>
